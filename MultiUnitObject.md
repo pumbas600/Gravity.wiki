@@ -1,6 +1,14 @@
-# Extending MultiUnitObject\<T>
+# Why Do I Need This?
 
-Sometimes it is useful when dealing with numbers, to know the unit that is associated with it. `MultiUnitObject<T>` makes this particularly easy to do, while still keeping all the operations available to numbers. To get started, you will need to extend the abstract `MultiUnitObject<T>` class.
+Sometimes it is useful when dealing with numbers, to know the unit that is associated with it. This solar system simulator is a good example of when something like this becomes necessary. In a situation like this, where meaningful units are imperative to understand what is happening and for implementing calculations a Unity unit can be found lacking. The issue with not associating values to a specific unit and instead to a Unity unit is that not only do you have to be conscious when programming what Unit you're actually dealing with, but it also makes any resulting values, such as a celestial body's velocity, which normally would in Unity units are simply meaningless when trying to understand how they relate to what we see in real life.
+
+By instead using `MultiUnitObject<T>`, you don't need to worry about if you're dealing with the same Units, as this is done internally for you. Simultaneously, the resulting values are now meaningful:
+
+ASSIGN STATIC UNITYUNIT unit.
+
+`MultiUnitObject<T>` makes this particularly easy to do, while still keeping all the operations available to numbers. To get started, you will need to extend the abstract `MultiUnitObject<T>` class.
+
+# Extending MultiUnitObject\<T>
 
 For this example let's create the `UnitFloat` class, a unit wrapper for floats.
 
